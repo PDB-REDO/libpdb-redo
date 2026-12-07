@@ -8,11 +8,9 @@
 
 #include <cerrno>
 #include <cif++/cif++.hpp>
-// #include <cif++/gzio.hpp>
-// #include <cif++/text.hpp>
+#include <cif++/gxrio.hpp>
 #include <clipper/clipper-ccp4.h>
 #include <clipper/clipper-contrib.h>
-#include <clocale>
 #include <filesystem>
 #include <fstream>
 #include <stdexcept>
@@ -264,7 +262,7 @@ bool IsMTZFile(const fs::path &p)
 {
 	bool result = false;
 
-	cif::gzio::ifstream f(p);
+	gxrio::ifstream f(p);
 	if (f.is_open())
 	{
 		char sig[5] = {};
@@ -326,7 +324,7 @@ void Map<FTYPE>::read(const std::filesystem::path &f)
 	{
 		// file is compressed
 
-		cif::gzio::ifstream in(mapFile);
+		gxrio::ifstream in(mapFile);
 
 		char tmpFileName[] = "/tmp/map-tmp-XXXXXX";
 		if (mkstemp(tmpFileName) < 0)
@@ -495,7 +493,7 @@ void MapMaker<FTYPE>::loadMTZ(const fs::path &f, float samplingRate,
 	std::initializer_list<std::string> foLabels, std::initializer_list<std::string> fcLabels,
 	std::initializer_list<std::string> faLabels)
 {
-	// 	cif::gzio::ifstream file(f);
+	// 	gxrio::ifstream file(f);
 
 	// 	if (not file.is_open())
 	// 		throw std::system_error(std::error_code(errno, std::system_category()), "Could not open file " + f.string());
@@ -599,7 +597,7 @@ void MapMaker<FTYPE>::loadMTZ(const fs::path &f, float samplingRate,
 	{
 		// file is compressed
 
-		cif::gzio::ifstream in(hklin);
+		gxrio::ifstream in(hklin);
 
 		char tmpFileName[] = "/tmp/mtz-tmp-XXXXXX";
 		if (mkstemp(tmpFileName) < 0)
@@ -909,7 +907,7 @@ void MapMaker<FTYPE>::loadFoFreeFromMTZFile(const fs::path &hklin,
 	{
 		// file is compressed
 
-		cif::gzio::ifstream in(hklin);
+		gxrio::ifstream in(hklin);
 
 		char tmpFileName[] = "/tmp/map-tmp-XXXXXX";
 		if (mkstemp(tmpFileName) < 0)
