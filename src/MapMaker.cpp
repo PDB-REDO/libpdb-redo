@@ -11,7 +11,6 @@
 #include <cif++/gxrio.hpp>
 #include <clipper/clipper-ccp4.h>
 #include <clipper/clipper-contrib.h>
-#include <clocale>
 #include <filesystem>
 #include <fstream>
 #include <stdexcept>
